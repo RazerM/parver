@@ -7,7 +7,7 @@ name = "parver"
 version = "1.0.1.post0"
 description = "Parse and manipulate version numbers."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 license = "MIT"
 authors = [
     { name = "Frazer McLean", email = "frazer@frazermclean.co.uk" },
@@ -17,7 +17,6 @@ classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -62,7 +61,6 @@ test = [
 ]
 typing = [
     "mypy>=2.1.0",
-    "typing-extensions>=4.14.0; python_full_version<'3.11'",
 ]
 
 [project.urls]
