@@ -3,6 +3,8 @@ from contextlib import contextmanager
 
 import nox
 
+nox.needs_version = ">=2026.4.10"
+
 nox.options.reuse_existing_virtualenvs = True
 nox.options.default_venv_backend = "uv"
 
@@ -79,20 +81,6 @@ def test_min_deps(session: nox.Session) -> None:
         )
 
         session.run("pytest", *session.posargs)
-
-
-@nox.session(name="test-latest", python=PYTHON_VERSIONS)
-def test_latest(session: nox.Session) -> None:
-    session.run_install(
-        "uv",
-        "sync",
-        "--no-default-groups",
-        "--group=test",
-        "--no-install-project",
-    )
-    session.run_install("uv", "pip", "install", "--upgrade", ".")
-
-    session.run("pytest", *session.posargs)
 
 
 @contextmanager
