@@ -68,7 +68,7 @@ Documentation = "https://parver.readthedocs.io"
 "Source Code" = "https://github.com/RazerM/parver"
 
 [tool.uv.dependency-groups]
-docs = { requires-python = ">=3.12" }
+docs = { requires-python = ">=3.13" }
 
 [tool.coverage.run]
 branch = true
