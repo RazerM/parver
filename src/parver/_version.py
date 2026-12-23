@@ -1113,12 +1113,12 @@ class Version:
 
     def _attrs_as_init(self) -> dict[str, Any]:
         """Convert current attributes to a dict suitable for __init__."""
-        d: dict[str, Any] = dict(
-            release=self.release,
-            v=self.v,
-            epoch=IMPLICIT_ZERO if self.epoch_implicit else self.epoch,
-            local=self.local,
-        )
+        d: dict[str, Any] = {
+            "release": self.release,
+            "v": self.v,
+            "epoch": IMPLICIT_ZERO if self.epoch_implicit else self.epoch,
+            "local": self.local,
+        }
 
         if self.pre is not None:
             d["pre"] = IMPLICIT_ZERO if self.pre_implicit else self.pre
@@ -1173,24 +1173,24 @@ class Version:
         >>> Version.parse("1-1").replace(post_tag="post")
         <Version '1.post1'>
         """
-        kwargs: dict[str, Any] = dict(
-            release=release,
-            v=v,
-            epoch=epoch,
-            pre_tag=pre_tag,
-            pre=pre,
-            post=post,
-            dev=dev,
-            local=local,
-            pre_sep1=pre_sep1,
-            pre_sep2=pre_sep2,
-            post_sep1=post_sep1,
-            post_sep2=post_sep2,
-            dev_sep1=dev_sep1,
-            dev_sep2=dev_sep2,
-            post_tag=post_tag,
-            dev_tag=dev_tag,
-        )
+        kwargs: dict[str, Any] = {
+            "release": release,
+            "v": v,
+            "epoch": epoch,
+            "pre_tag": pre_tag,
+            "pre": pre,
+            "post": post,
+            "dev": dev,
+            "local": local,
+            "pre_sep1": pre_sep1,
+            "pre_sep2": pre_sep2,
+            "post_sep1": post_sep1,
+            "post_sep2": post_sep2,
+            "dev_sep1": dev_sep1,
+            "dev_sep2": dev_sep2,
+            "post_tag": post_tag,
+            "dev_tag": dev_tag,
+        }
         kwargs = {k: v for k, v in kwargs.items() if v is not UNSET}
         d = self._attrs_as_init()
 
@@ -1736,12 +1736,12 @@ class _ParsedVersion:
     local: str | None = None
 
     def into_version(self) -> Version:
-        kwargs: dict[str, Any] = dict(
-            v=self.v,
-            epoch=IMPLICIT_ZERO if self.epoch_implicit else self.epoch,
-            release=self.release,
-            local=self.local,
-        )
+        kwargs: dict[str, Any] = {
+            "v": self.v,
+            "epoch": IMPLICIT_ZERO if self.epoch_implicit else self.epoch,
+            "release": self.release,
+            "local": self.local,
+        }
 
         if self.pre is not None:
             kwargs["pre_sep1"] = self.pre.sep_before
