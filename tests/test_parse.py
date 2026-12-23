@@ -224,8 +224,10 @@ def test_is_strict_local_alpha(local, expected):
         ),
         (
             InvalidLocalError("ABC", "must be lowercase"),
-            "Local version segment 'ABC' is not allowed in strict mode: "
-            "must be lowercase",
+            (
+                "Local version segment 'ABC' is not allowed in strict mode: "
+                "must be lowercase"
+            ),
         ),
         (
             InvalidLocalError(
@@ -233,8 +235,10 @@ def test_is_strict_local_alpha(local, expected):
                 "must be lowercase alphanumeric",
                 replacement="abc",
             ),
-            "Local version segment 'ABC' is not allowed in strict mode: "
-            "must be lowercase alphanumeric; use 'abc'",
+            (
+                "Local version segment 'ABC' is not allowed in strict mode: "
+                "must be lowercase alphanumeric; use 'abc'"
+            ),
         ),
     ],
 )
@@ -261,15 +265,19 @@ def test_parse_error_messages(error, message):
             "1.",
             False,
             UnexpectedInputError,
-            "Expected a release number, a pre-release tag, a post-release tag, "
-            "or 'dev' at position 2, found end of input",
+            (
+                "Expected a release number, a pre-release tag, a post-release tag, "
+                "or 'dev' at position 2, found end of input"
+            ),
         ),
         (
             "1..2",
             False,
             UnexpectedInputError,
-            "Expected a release number, a pre-release tag, a post-release tag, "
-            "or 'dev' at position 2, found '.'",
+            (
+                "Expected a release number, a pre-release tag, a post-release tag, "
+                "or 'dev' at position 2, found '.'"
+            ),
         ),
         (
             "1.2.rev1",
@@ -287,36 +295,46 @@ def test_parse_error_messages(error, message):
             "1.2-a1",
             True,
             StrictSegmentError,
-            "Separator '-' before pre-release tag 'a' is not allowed "
-            "in strict mode; omit the separator",
+            (
+                "Separator '-' before pre-release tag 'a' is not allowed "
+                "in strict mode; omit the separator"
+            ),
         ),
         (
             "1.2.a1",
             True,
             StrictSegmentError,
-            "Separator '.' before pre-release tag 'a' is not allowed "
-            "in strict mode; omit the separator",
+            (
+                "Separator '.' before pre-release tag 'a' is not allowed "
+                "in strict mode; omit the separator"
+            ),
         ),
         (
             "1.2-post1",
             True,
             StrictSegmentError,
-            "Separator '-' before post-release tag 'post' is not allowed "
-            "in strict mode; use '.'",
+            (
+                "Separator '-' before post-release tag 'post' is not allowed "
+                "in strict mode; use '.'"
+            ),
         ),
         (
             "1.2-dev1",
             True,
             StrictSegmentError,
-            "Separator '-' before development release tag 'dev' is not allowed "
-            "in strict mode; use '.'",
+            (
+                "Separator '-' before development release tag 'dev' is not allowed "
+                "in strict mode; use '.'"
+            ),
         ),
         (
             "1.2-1",
             True,
             StrictSegmentError,
-            "Implicit post-release shorthand '-1' is not allowed "
-            "in strict mode; use '.post1'",
+            (
+                "Implicit post-release shorthand '-1' is not allowed "
+                "in strict mode; use '.post1'"
+            ),
         ),
         (
             "v1",
@@ -334,43 +352,55 @@ def test_parse_error_messages(error, message):
             "1+ABC",
             True,
             InvalidLocalError,
-            "Local version segment 'ABC' is not allowed in strict mode: "
-            "must be lowercase alphanumeric; use 'abc'",
+            (
+                "Local version segment 'ABC' is not allowed in strict mode: "
+                "must be lowercase alphanumeric; use 'abc'"
+            ),
         ),
         (
             "1+02",
             True,
             InvalidLocalError,
-            "Local version segment '02' is not allowed in strict mode: "
-            "leading zeros; use '2'",
+            (
+                "Local version segment '02' is not allowed in strict mode: "
+                "leading zeros; use '2'"
+            ),
         ),
         (
             "1.2a.1",
             True,
             StrictSegmentError,
-            "Separator '.' before the pre-release number is not allowed "
-            "in strict mode; omit the separator",
+            (
+                "Separator '.' before the pre-release number is not allowed "
+                "in strict mode; omit the separator"
+            ),
         ),
         (
             "1.2.post.1",
             True,
             StrictSegmentError,
-            "Separator '.' before the post-release number is not allowed "
-            "in strict mode; omit the separator",
+            (
+                "Separator '.' before the post-release number is not allowed "
+                "in strict mode; omit the separator"
+            ),
         ),
         (
             "1.2.dev.1",
             True,
             StrictSegmentError,
-            "Separator '.' before the development release number is not allowed "
-            "in strict mode; omit the separator",
+            (
+                "Separator '.' before the development release number is not allowed "
+                "in strict mode; omit the separator"
+            ),
         ),
         (
             "1.2.dev.x",
             True,
             ImplicitNumberError,
-            "Development release number is required in strict mode; "
-            "use '0' (found '.')",
+            (
+                "Development release number is required in strict mode; "
+                "use '0' (found '.')"
+            ),
         ),
         (
             "1.2.DEV1",
@@ -388,8 +418,10 @@ def test_parse_error_messages(error, message):
             "1.2.pre1",
             True,
             StrictSegmentError,
-            "Separator '.' before pre-release tag 'pre' is not allowed "
-            "in strict mode; omit the separator and use 'rc'",
+            (
+                "Separator '.' before pre-release tag 'pre' is not allowed "
+                "in strict mode; omit the separator and use 'rc'"
+            ),
         ),
         (
             "1.2alpha1",
@@ -401,8 +433,10 @@ def test_parse_error_messages(error, message):
             "1.2a",
             True,
             ImplicitNumberError,
-            "Pre-release number is required in strict mode; "
-            "use '0' (found end of input)",
+            (
+                "Pre-release number is required in strict mode; "
+                "use '0' (found end of input)"
+            ),
         ),
         (
             "1.2.postx",
@@ -414,15 +448,19 @@ def test_parse_error_messages(error, message):
             "1.2post1",
             True,
             StrictSegmentError,
-            "Post-release tag 'post' without a leading '.' is not allowed "
-            "in strict mode; use '.post'",
+            (
+                "Post-release tag 'post' without a leading '.' is not allowed "
+                "in strict mode; use '.post'"
+            ),
         ),
         (
             "1.2dev1",
             True,
             StrictSegmentError,
-            "Development release tag 'dev' without a leading '.' is not allowed "
-            "in strict mode; use '.dev'",
+            (
+                "Development release tag 'dev' without a leading '.' is not allowed "
+                "in strict mode; use '.dev'"
+            ),
         ),
     ],
 )

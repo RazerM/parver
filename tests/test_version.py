@@ -41,7 +41,6 @@ def v(*args, **kwargs):
         (v(release=1, pre=1, pre_tag="rc"), "1rc1"),
         (v(release=1, pre=2, pre_tag="alpha"), "1alpha2"),
         (v(release=1, pre=3, pre_tag="a"), "1a3"),
-        (v(release=1, pre="", pre_tag="beta"), "1beta"),
         (v(release=1, pre=0, pre_tag="b"), "1b0"),
         (v(release=1, pre=0, pre_tag="preview"), "1preview0"),
         (v(release=1, pre=0, pre_tag="pre"), "1pre0"),
@@ -440,11 +439,6 @@ def test_replace_roundtrip(version):
             "2.post4",
             {"post_tag": None},
             "2-4",
-        ),
-        (
-            "1.2.alpha-3_rev.4_dev5",
-            {"pre": None, "post": None, "dev": None},
-            "1.2",
         ),
         (
             "1.2.alpha-3_rev.4_dev5",

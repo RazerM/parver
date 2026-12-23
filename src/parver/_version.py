@@ -6,7 +6,7 @@ import re
 from collections.abc import Callable, Iterable
 from dataclasses import dataclass, field
 from enum import Enum, auto
-from typing import Any, Literal, TypeAlias, TypeVar, cast, overload
+from typing import Any, Literal, Self, TypeAlias, TypeVar, cast, overload
 
 from ._helpers import IMPLICIT_ZERO, UNSET, Infinity, UnsetType, last
 from ._release_int import ReleaseInt
@@ -753,13 +753,13 @@ class Version:
         pre_tag: str | None = None,
         pre_sep2: Separator | None = None,
         pre: ImplicitZero | int | None = None,
-        post_sep1: Separator | None | UnsetType = UNSET,
-        post_tag: str | None | UnsetType = UNSET,
-        post_sep2: Separator | None | UnsetType = UNSET,
+        post_sep1: Separator | UnsetType | None = UNSET,
+        post_tag: str | UnsetType | None = UNSET,
+        post_sep2: Separator | UnsetType | None = UNSET,
         post: ImplicitZero | int | None = None,
-        dev_sep1: Separator | None | UnsetType = UNSET,
+        dev_sep1: Separator | UnsetType | None = UNSET,
         dev_tag: str | None = None,
-        dev_sep2: Separator | None | UnsetType = UNSET,
+        dev_sep2: Separator | UnsetType | None = UNSET,
         dev: ImplicitZero | int | None = None,
         local: str | None = None,
     ) -> None:
@@ -1044,7 +1044,7 @@ class Version:
     def __le__(self, other: Any) -> Any:
         return self._compare(other, operator.le)
 
-    def __eq__(self, other: Any) -> Any:
+    def __eq__(self, other: object) -> Any:
         return self._compare(other, operator.eq)
 
     def __ge__(self, other: Any) -> Any:
@@ -1053,7 +1053,7 @@ class Version:
     def __gt__(self, other: Any) -> Any:
         return self._compare(other, operator.gt)
 
-    def __ne__(self, other: Any) -> Any:
+    def __ne__(self, other: object) -> Any:
         return self._compare(other, operator.ne)
 
     def _compare(self, other: Any, method: Callable[[Any, Any], bool]) -> Any:
@@ -1144,21 +1144,21 @@ class Version:
     def replace(
         self,
         release: int | Iterable[int] | UnsetType = UNSET,
-        v: Literal["v", "V"] | None | UnsetType = UNSET,
+        v: Literal["v", "V"] | UnsetType | None = UNSET,
         epoch: ImplicitZero | int | UnsetType = UNSET,
-        pre_tag: str | None | UnsetType = UNSET,
-        pre: ImplicitZero | int | None | UnsetType = UNSET,
-        post: ImplicitZero | int | None | UnsetType = UNSET,
-        dev: ImplicitZero | int | None | UnsetType = UNSET,
-        local: str | None | UnsetType = UNSET,
-        pre_sep1: Separator | None | UnsetType = UNSET,
-        pre_sep2: Separator | None | UnsetType = UNSET,
-        post_sep1: Separator | None | UnsetType = UNSET,
-        post_sep2: Separator | None | UnsetType = UNSET,
-        dev_sep1: Separator | None | UnsetType = UNSET,
-        dev_sep2: Separator | None | UnsetType = UNSET,
-        post_tag: str | None | UnsetType = UNSET,
-        dev_tag: str | None | UnsetType = UNSET,
+        pre_tag: str | UnsetType | None = UNSET,
+        pre: ImplicitZero | int | UnsetType | None = UNSET,
+        post: ImplicitZero | int | UnsetType | None = UNSET,
+        dev: ImplicitZero | int | UnsetType | None = UNSET,
+        local: str | UnsetType | None = UNSET,
+        pre_sep1: Separator | UnsetType | None = UNSET,
+        pre_sep2: Separator | UnsetType | None = UNSET,
+        post_sep1: Separator | UnsetType | None = UNSET,
+        post_sep2: Separator | UnsetType | None = UNSET,
+        dev_sep1: Separator | UnsetType | None = UNSET,
+        dev_sep2: Separator | UnsetType | None = UNSET,
+        post_tag: str | UnsetType | None = UNSET,
+        dev_tag: str | UnsetType | None = UNSET,
     ) -> Version:
         """Return a new Version instance with the same attributes,
         except for those given as keyword arguments. Arguments have the same
@@ -1405,7 +1405,7 @@ class Version:
 
     def bump_post(
         self,
-        tag: str | None | UnsetType = UNSET,
+        tag: str | UnsetType | None = UNSET,
         *,
         by: int = 1,
         width: int | None = None,
@@ -1564,9 +1564,7 @@ def is_strict_number(s: str) -> bool:
     if not s:
         return False
     # "0" is valid, "01" is not
-    if len(s) > 1 and s[0] == "0":
-        return False
-    return True
+    return not (len(s) > 1 and s[0] == "0")
 
 
 def is_strict_local_alpha(s: str) -> bool:
@@ -1661,7 +1659,7 @@ class _CursorCheckpoint:
     def commit(self) -> None:
         self.committed = True
 
-    def __enter__(self) -> _CursorCheckpoint:
+    def __enter__(self) -> Self:
         return self
 
     def __exit__(self, exc_type: object, exc: object, tb: object) -> None:
