@@ -29,12 +29,16 @@ dependencies = []
 
 [dependency-groups]
 dev = [
+    { include-group = "check-sdist" },
     { include-group = "coverage" },
     { include-group = "nox" },
     { include-group = "test" },
     { include-group = "typing" },
     "ruff==0.15.13",
     "towncrier>=25.8.0",
+]
+check-sdist = [
+    "check-sdist>=1.5.0",
 ]
 docs = [
     "furo>=2025.12.19",

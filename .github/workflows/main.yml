@@ -14,17 +14,28 @@ on:
 env:
   FORCE_COLOR: "1"
   UV_PYTHON_DOWNLOADS: "false"
+  UV_NO_SYNC: "true"
 
 jobs:
-  pre-commit:
-    name: "pre-commit"
+  lint:
+    name: "lint"
     runs-on: ubuntu-latest
 
     steps:
       - uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
         with:
           persist-credentials: false
+      - uses: "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97" # v7.0.0
+        with:
+          python-version: "3.12"
+      - uses: "astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d" # v10.0.1
+        with:
+          enable-cache: true
       - uses: "j178/prek-action@4e14d07f9231acabce116ccfca13b13dd9755ece" # v3.0.0
+      - name: "Check source distribution contents"
+        run: |
+          uv sync --only-group check-sdist
+          uv run check-sdist
 
   tests:
     name: "Python ${{ matrix.python-version }}"
@@ -68,7 +79,7 @@ jobs:
     if: always()
 
     needs:
-      - pre-commit
+      - lint
       - tests
 
     steps:
