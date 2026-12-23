@@ -674,39 +674,45 @@ class TestVersion:
         ("left", "right", "op"),
         # Below we'll generate every possible combination of VERSIONS that
         # should be True for the given operator
-        itertools.chain(
-            # Verify that the less than (<) operator works correctly
-            *[
-                [(x, y, operator.lt) for y in PARSED_VERSIONS[i + 1 :]]
-                for i, x in enumerate(PARSED_VERSIONS)
-            ]
-            +
-            # Verify that the less than equal (<=) operator works correctly
-            [
-                [(x, y, operator.le) for y in PARSED_VERSIONS[i:]]
-                for i, x in enumerate(PARSED_VERSIONS)
-            ]
-            +
-            # Verify that the equal (==) operator works correctly
-            [[(x, x, operator.eq) for x in PARSED_VERSIONS]]
-            +
-            # Verify that the not equal (!=) operator works correctly
-            [
-                [(x, y, operator.ne) for j, y in enumerate(PARSED_VERSIONS) if i != j]
-                for i, x in enumerate(PARSED_VERSIONS)
-            ]
-            +
-            # Verify that the greater than equal (>=) operator works correctly
-            [
-                [(x, y, operator.ge) for y in PARSED_VERSIONS[: i + 1]]
-                for i, x in enumerate(PARSED_VERSIONS)
-            ]
-            +
-            # Verify that the greater than (>) operator works correctly
-            [
-                [(x, y, operator.gt) for y in PARSED_VERSIONS[:i]]
-                for i, x in enumerate(PARSED_VERSIONS)
-            ]
+        list(
+            itertools.chain(
+                # Verify that the less than (<) operator works correctly
+                *[
+                    [(x, y, operator.lt) for y in PARSED_VERSIONS[i + 1 :]]
+                    for i, x in enumerate(PARSED_VERSIONS)
+                ]
+                +
+                # Verify that the less than equal (<=) operator works correctly
+                [
+                    [(x, y, operator.le) for y in PARSED_VERSIONS[i:]]
+                    for i, x in enumerate(PARSED_VERSIONS)
+                ]
+                +
+                # Verify that the equal (==) operator works correctly
+                [[(x, x, operator.eq) for x in PARSED_VERSIONS]]
+                +
+                # Verify that the not equal (!=) operator works correctly
+                [
+                    [
+                        (x, y, operator.ne)
+                        for j, y in enumerate(PARSED_VERSIONS)
+                        if i != j
+                    ]
+                    for i, x in enumerate(PARSED_VERSIONS)
+                ]
+                +
+                # Verify that the greater than equal (>=) operator works correctly
+                [
+                    [(x, y, operator.ge) for y in PARSED_VERSIONS[: i + 1]]
+                    for i, x in enumerate(PARSED_VERSIONS)
+                ]
+                +
+                # Verify that the greater than (>) operator works correctly
+                [
+                    [(x, y, operator.gt) for y in PARSED_VERSIONS[:i]]
+                    for i, x in enumerate(PARSED_VERSIONS)
+                ]
+            )
         ),
     )
     def test_comparison_true(self, left, right, op):
@@ -716,39 +722,45 @@ class TestVersion:
         ("left", "right", "op"),
         # Below we'll generate every possible combination of VERSIONS that
         # should be False for the given operator
-        itertools.chain(
-            # Verify that the less than (<) operator works correctly
-            *[
-                [(x, y, operator.lt) for y in PARSED_VERSIONS[: i + 1]]
-                for i, x in enumerate(PARSED_VERSIONS)
-            ]
-            +
-            # Verify that the less than equal (<=) operator works correctly
-            [
-                [(x, y, operator.le) for y in PARSED_VERSIONS[:i]]
-                for i, x in enumerate(PARSED_VERSIONS)
-            ]
-            +
-            # Verify that the equal (==) operator works correctly
-            [
-                [(x, y, operator.eq) for j, y in enumerate(PARSED_VERSIONS) if i != j]
-                for i, x in enumerate(PARSED_VERSIONS)
-            ]
-            +
-            # Verify that the not equal (!=) operator works correctly
-            [[(x, x, operator.ne) for x in PARSED_VERSIONS]]
-            +
-            # Verify that the greater than equal (>=) operator works correctly
-            [
-                [(x, y, operator.ge) for y in PARSED_VERSIONS[i + 1 :]]
-                for i, x in enumerate(PARSED_VERSIONS)
-            ]
-            +
-            # Verify that the greater than (>) operator works correctly
-            [
-                [(x, y, operator.gt) for y in PARSED_VERSIONS[i:]]
-                for i, x in enumerate(PARSED_VERSIONS)
-            ]
+        list(
+            itertools.chain(
+                # Verify that the less than (<) operator works correctly
+                *[
+                    [(x, y, operator.lt) for y in PARSED_VERSIONS[: i + 1]]
+                    for i, x in enumerate(PARSED_VERSIONS)
+                ]
+                +
+                # Verify that the less than equal (<=) operator works correctly
+                [
+                    [(x, y, operator.le) for y in PARSED_VERSIONS[:i]]
+                    for i, x in enumerate(PARSED_VERSIONS)
+                ]
+                +
+                # Verify that the equal (==) operator works correctly
+                [
+                    [
+                        (x, y, operator.eq)
+                        for j, y in enumerate(PARSED_VERSIONS)
+                        if i != j
+                    ]
+                    for i, x in enumerate(PARSED_VERSIONS)
+                ]
+                +
+                # Verify that the not equal (!=) operator works correctly
+                [[(x, x, operator.ne) for x in PARSED_VERSIONS]]
+                +
+                # Verify that the greater than equal (>=) operator works correctly
+                [
+                    [(x, y, operator.ge) for y in PARSED_VERSIONS[i + 1 :]]
+                    for i, x in enumerate(PARSED_VERSIONS)
+                ]
+                +
+                # Verify that the greater than (>) operator works correctly
+                [
+                    [(x, y, operator.gt) for y in PARSED_VERSIONS[i:]]
+                    for i, x in enumerate(PARSED_VERSIONS)
+                ]
+            )
         ),
     )
     def test_comparison_false(self, left, right, op):
