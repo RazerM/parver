@@ -47,10 +47,6 @@ docs = [
     "sphinx-inline-tabs>=2025.12.21.14",
     "sphinxcontrib-towncrier>=0.5.0a0",
 ]
-docstest = [
-    { include-group = "docs" },
-    "doc8>=2.0.0",
-]
 coverage = [
     "coverage[toml]>=7.14.0",
 ]
@@ -119,9 +115,6 @@ extend-select = [
     "TC005", "TC006", "TC007", "TC010", # flake8-type-checking
     "EM", # flake8-errmsg
 ]
-
-[tool.doc8]
-ignore-path = ["docs/_build"]
 
 [tool.towncrier]
 package = "parver"
