@@ -81,20 +81,6 @@ def test_min_deps(session: nox.Session) -> None:
         session.run("pytest", *session.posargs)
 
 
-@nox.session(name="test-latest", python=PYTHON_VERSIONS)
-def test_latest(session: nox.Session) -> None:
-    session.run_install(
-        "uv",
-        "sync",
-        "--no-default-groups",
-        "--group=test",
-        "--no-install-project",
-    )
-    session.run_install("uv", "pip", "install", "--upgrade", ".")
-
-    session.run("pytest", *session.posargs)
-
-
 @contextmanager
 def restore_file(path: str) -> Iterator[None]:
     with open(path, "rb") as f:
