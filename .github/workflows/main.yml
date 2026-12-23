@@ -25,13 +25,13 @@ jobs:
       - uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
         with:
           persist-credentials: false
-      - uses: "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97" # v7.0.0
+      - uses: "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0" # v7.1.0
         with:
           python-version: "3.12"
-      - uses: "astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d" # v10.0.1
+      - uses: "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d" # v10.4.0
         with:
           enable-cache: true
-      - uses: "j178/prek-action@4e14d07f9231acabce116ccfca13b13dd9755ece" # v3.0.0
+      - uses: "j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2" # v3.1.2
       - name: "Check source distribution contents"
         run: |
           uv sync --only-group check-sdist
@@ -50,11 +50,11 @@ jobs:
       - uses: "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1" # v7.0.1
         with:
           persist-credentials: false
-      - uses: "actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97" # v7.0.0
+      - uses: "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0" # v7.1.0
         with:
           python-version: "${{ matrix.python-version }}"
           allow-prereleases: true
-      - uses: "astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d" # v10.0.1
+      - uses: "astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d" # v10.4.0
         with:
           enable-cache: true
       - name: "Install dependencies"
@@ -68,7 +68,7 @@ jobs:
       - name: "Convert coverage"
         run: uv run coverage xml
       - name: "Upload coverage to Codecov"
-        uses: codecov/codecov-action@fb8b3582c8e4def4969c97caa2f19720cb33a72f # v7.0.0
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         with:
           fail_ci_if_error: true
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -84,6 +84,6 @@ jobs:
 
     steps:
       - name: Decide whether the needed jobs succeeded or failed
-        uses: re-actors/alls-green@05ac9388f0aebcb5727afa17fcccfecd6f8ec5fe # v1.2.2
+        uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
         with:
           jobs: ${{ toJSON(needs) }}
