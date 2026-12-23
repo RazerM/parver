@@ -1,7 +1,0 @@
-include CHANGELOG.rst
-include LICENSE
-include tox.ini
-recursive-include tests *.py
-recursive-include docs *
-prune docs/_build
-include src/parver/py.typed
