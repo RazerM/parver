@@ -34,7 +34,7 @@ dev = [
     { include-group = "nox" },
     { include-group = "test" },
     { include-group = "typing" },
-    "ruff==0.15.13",
+    "ruff==0.17.6",
     "towncrier>=25.8.0",
 ]
 check-sdist = [
@@ -46,10 +46,6 @@ docs = [
     "sphinx-autodoc-typehints>=3.10.5",
     "sphinx-inline-tabs>=2025.12.21.14",
     "sphinxcontrib-towncrier>=0.5.0a0",
-]
-docstest = [
-    { include-group = "docs" },
-    "doc8>=2.0.0",
 ]
 coverage = [
     "coverage[toml]>=7.14.0",
@@ -72,7 +68,7 @@ Documentation = "https://parver.readthedocs.io"
 "Source Code" = "https://github.com/RazerM/parver"
 
 [tool.uv.dependency-groups]
-docs = { requires-python = ">=3.12" }
+docs = { requires-python = ">=3.13" }
 
 [tool.coverage.run]
 branch = true
@@ -114,17 +110,11 @@ testpaths = ["tests"]
 addopts = ["-r", "s", "--numprocesses=auto", "--dist=worksteal", "--maxprocesses=6"]
 
 [tool.ruff.lint]
-select = [
-    "E4", "E7", "E9", "F", # ruff defaults
-    "I", # isort
-    "UP", # pyupgrade
+extend-select = [
     "RUF", # ruff
     "TC005", "TC006", "TC007", "TC010", # flake8-type-checking
     "EM", # flake8-errmsg
 ]
-
-[tool.doc8]
-ignore-path = ["docs/_build"]
 
 [tool.towncrier]
 package = "parver"

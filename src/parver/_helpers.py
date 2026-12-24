@@ -30,10 +30,10 @@ class InfinityType:
     def __le__(self, other: Any) -> bool:
         return False
 
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: object) -> bool:
         return isinstance(other, self.__class__)
 
-    def __ne__(self, other: Any) -> bool:
+    def __ne__(self, other: object) -> bool:
         return not isinstance(other, self.__class__)
 
     def __gt__(self, other: Any) -> bool:
@@ -62,10 +62,10 @@ class NegativeInfinityType:
     def __le__(self, other: Any) -> bool:
         return True
 
-    def __eq__(self, other: Any) -> bool:
+    def __eq__(self, other: object) -> bool:
         return isinstance(other, self.__class__)
 
-    def __ne__(self, other: Any) -> bool:
+    def __ne__(self, other: object) -> bool:
         return not isinstance(other, self.__class__)
 
     def __gt__(self, other: Any) -> bool:
