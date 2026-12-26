@@ -112,8 +112,11 @@ addopts = ["-r", "s", "--numprocesses=auto", "--dist=worksteal", "--maxprocesses
 [tool.ruff.lint]
 extend-select = [
     "RUF", # ruff
-    "TC005", "TC006", "TC007", "TC010", # flake8-type-checking
+    "TC006", # flake8-type-checking
     "EM", # flake8-errmsg
+]
+ignore = [
+    "PT031", # makes tests harder to read by moving code out of pytest.warns blocks
 ]
 
 [tool.towncrier]
