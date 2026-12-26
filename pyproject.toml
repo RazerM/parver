@@ -115,6 +115,9 @@ extend-select = [
     "TC005", "TC006", "TC007", "TC010", # flake8-type-checking
     "EM", # flake8-errmsg
 ]
+ignore = [
+    "PT031", # makes tests harder to read by moving code out of pytest.warns blocks
+]
 
 [tool.towncrier]
 package = "parver"
