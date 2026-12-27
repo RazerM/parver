@@ -1,0 +1,1 @@
+``Version.bump_release()`` and ``Version.bump_release_to()`` now clear pre-release and development segments. Use ``Version.set_release()`` to change a single release number while retaining those segments.
