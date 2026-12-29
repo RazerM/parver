@@ -106,6 +106,7 @@ warn_return_any = true
 no_implicit_reexport = true
 
 [tool.pytest]
+strict = true
 testpaths = ["tests"]
 addopts = ["-r", "s", "--numprocesses=auto", "--dist=worksteal", "--maxprocesses=6"]
 

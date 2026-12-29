@@ -31,6 +31,7 @@ def test_intwidth(value, expected):
         ("-003", "-003", "ReleaseInt('-003')"),
         ("0999999999999999", "0999999999999999", "ReleaseInt('0999999999999999')"),
     ],
+    ids=repr,
 )
 def test_release_int_construction(value, expected_str, expected_repr):
     release = ReleaseInt(value)
