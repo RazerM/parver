@@ -1253,6 +1253,8 @@ class Version:
             return n
 
         new_release = list(itertools.starmap(new_parts, enumerate(release)))
+        if bump:
+            return self.replace(release=new_release, pre=None, dev=None)
         return self.replace(release=new_release)
 
     def bump_epoch(self, *, by: int = 1, width: int | None = None) -> Version:
@@ -1280,7 +1282,7 @@ class Version:
 
     def bump_release(self, *, index: int, width: int | None = None) -> Version:
         """Return a new Version instance with the release number bumped at
-        the given `index`.
+        the given `index`, clearing any pre-release and development segments.
 
         :param index: Index of the release number tuple to bump. It is not
             limited to the current size of the tuple. Intermediate indices
@@ -1304,7 +1306,8 @@ class Version:
         self, *, index: int, value: int, width: int | None = None
     ) -> Version:
         """Return a new Version instance with the release number bumped at
-        the given `index` to `value`. May be used for CalVer.
+        the given `index` to `value`, clearing any pre-release and development
+        segments. May be used for CalVer.
 
         :param index: Index of the release number tuple to bump.
         :param value: Value to bump to. Subsequent indices will be set to zero.
