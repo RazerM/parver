@@ -53,6 +53,9 @@ coverage = [
 nox = [
     "nox>=2026.4.10",
 ]
+release = [
+    "packaging>=26.3",
+]
 test = [
     "hypothesis>=6.152.7",
     "pretend>=1.0.9",
